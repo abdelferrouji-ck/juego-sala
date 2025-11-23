@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de Letras</title>
+    <style>
+        body { 
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; 
+            text-align: center; 
+            font-family: Arial; 
+            padding: 50px; 
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+        }
+        input, button { 
+            padding: 12px 20px; 
+            margin: 10px; 
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Juego de Letras Español</h1>
+        <p>Juego interactivo para aprender español</p>
+        
+        <input type="text" id="nombre" placeholder="¿Cómo te llamas?">
+        <br>
+        <button onclick="entrar()">Entrar a la Sala</button>
+        
+        <div id="sala" style="display: none; margin-top: 20px;">
+            <h2>¡Bienvenido a la sala!</h2>
+            <p>Comparte este enlace con tus amigos:</p>
+            <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px;">
+                <span id="enlaceSala"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function entrar() {
+            const nombre = document.getElementById('nombre').value || 'Jugador';
+            document.getElementById('sala').style.display = 'block';
+            document.getElementById('enlaceSala').textContent = window.location.href;
+            alert('¡Hola ' + nombre + '! La sala está activa.');
+        }
+    </script>
+</body>
+</html>
